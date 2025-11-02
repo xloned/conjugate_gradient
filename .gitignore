@@ -1,0 +1,69 @@
+# Qt generated files
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+moc_predefs.h
+*.o
+*.obj
+
+# Qt user files
+*.user
+*.user.*
+.qmake.stash
+
+# Compiled application
+*.app
+gradient
+*.exe
+*.dmg
+
+# Build directories
+build/
+build-*/
+debug/
+release/
+
+# Makefiles
+Makefile
+Makefile.*
+
+# Qt Creator
+*.autosave
+*.cflags
+*.cxxflags
+*.config
+*.creator
+*.creator.*
+*.files
+*.includes
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Output files
+*.csv
+out.csv
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.log
