@@ -72,15 +72,15 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-// Variant 8, first function
+// Variant 10, first function
 double MainWindow::F1(const vector<double>& x) {
-    return (x[0] - 1) * (x[0] - 1) * (x[1] - 1) * (x[1] - 1) +
-           (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
+    return (x[0] - 5) * (x[0] - 5) * (x[1] - 1) * (x[1] - 1) +
+           70 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
 }
 
-// Variant 8, second function
+// Variant 10, second function
 double MainWindow::F2(const vector<double>& x) {
-    double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 4) * (x[1] - 4) +
+    double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 7) * (x[1] - 7) +
                         10 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4) + 1;
 
     // Protection against division by zero or very small numbers
@@ -201,12 +201,12 @@ void MainWindow::onCalculateClicked() {
     double (*selectedFunc)(const vector<double>&) = nullptr;
     if (ui->function1Radio->isChecked()) {
         selectedFunc = [](const vector<double>& x) -> double {
-            return (x[0] - 1) * (x[0] - 1) * (x[1] - 1) * (x[1] - 1) +
-                   (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
+            return (x[0] - 5) * (x[0] - 5) * (x[1] - 1) * (x[1] - 1) +
+                   70 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
         };
     } else {
         selectedFunc = [](const vector<double>& x) -> double {
-            double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 4) * (x[1] - 4) +
+            double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 7) * (x[1] - 7) +
                                 10 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4) + 1;
             if (fabs(denominator) < 1e-100) {
                 return -1e100;
@@ -238,12 +238,12 @@ void MainWindow::drawChart() {
     double (*selectedFunc)(const vector<double>&) = nullptr;
     if (ui->function1Radio->isChecked()) {
         selectedFunc = [](const vector<double>& x) -> double {
-            return (x[0] - 1) * (x[0] - 1) * (x[1] - 1) * (x[1] - 1) +
-                   (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
+            return (x[0] - 5) * (x[0] - 5) * (x[1] - 1) * (x[1] - 1) +
+                   70 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4);
         };
     } else {
         selectedFunc = [](const vector<double>& x) -> double {
-            double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 4) * (x[1] - 4) +
+            double denominator = (x[0] - 5) * (x[0] - 5) * (x[1] - 7) * (x[1] - 7) +
                                 10 * (x[0] - 5) * (x[0] - 5) + (x[1] - 4) * (x[1] - 4) + 1;
             if (fabs(denominator) < 1e-100) {
                 return -1e100;
